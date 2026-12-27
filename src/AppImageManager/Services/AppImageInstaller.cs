@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text;
+using System.Text.RegularExpressions;
 using AppImageManager.Models;
 
 namespace AppImageManager.Services;
@@ -35,7 +36,11 @@ public class AppImageInstaller
 
         var fileName = Path.GetFileName(sourcePath);
 
-        var appName = Path.GetFileNameWithoutExtension(fileName);
+        var rawName = Path.GetFileNameWithoutExtension(fileName);
+
+        var appName = Regex
+            .Replace(rawName, @"[_-]v?\d+(\.\d+)*([_-].*)?$", "", RegexOptions.IgnoreCase)
+            .Trim('-', '_', ' ');
 
         var installedPath = Path.Combine(_installDirectory, fileName);
 

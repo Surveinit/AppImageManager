@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AppImageManager")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+21a7a9b0d47fa81d50edf02dca548595798436f6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+58e679f6bdf5bd55a1982a933eb5949ffb702543")]
 [assembly: System.Reflection.AssemblyProductAttribute("AppImageManager")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AppImageManager")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
