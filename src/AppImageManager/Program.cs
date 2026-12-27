@@ -1,7 +1,10 @@
-﻿using Gio;
+﻿using AppImageManager.Services;
+using Gio;
 using Gtk;
 
 var app = Adw.Application.New("com.surveinit.appimagemanager", ApplicationFlags.FlagsNone);
+
+var inspector = new AppImageInspector();
 
 app.OnActivate += (sender, args) =>
 {
@@ -67,16 +70,23 @@ app.OnActivate += (sender, args) =>
             if (file is null)
                 return;
 
-            var filename = file.GetBasename();
+            var filePath = file.GetPath();
 
-            selectedFileLabel.SetText($"Selected: {filename}");
+            if (string.IsNullOrEmpty(filePath))
+                return;
 
-            Console.WriteLine($"Selected file: {file.GetPath()}");
+            var result = inspector.Inspect(filePath);
+
+            selectedFileLabel.SetText($"{result.FileName}\n{result.Status}");
+
+            Console.WriteLine($"File: {result.FilePath}");
+            Console.WriteLine($"Format: {result.Format}");
+            Console.WriteLine($"Valid: {result.IsValid}");
         }
         catch (Exception ex)
         {
-            selectedFileLabel.SetText("File selection cancelled or failed.");
             Console.WriteLine(ex);
+            selectedFileLabel.SetText("Unable to inspect selected file.");
         }
     };
 
