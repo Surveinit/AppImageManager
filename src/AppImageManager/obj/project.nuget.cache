@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "dgSpecHash": "zorRymw7alqC7sp+rQVOyqWSLi5q4cFSjzlyhPOQX7kPAu+WigXzw0wIt4uCSeoqNHEQkeQFaI4ETuq80udJ3w==",
+  "success": true,
+  "projectFilePath": "/home/surve/Code/dotNet/repos/AppImageManager/src/AppImageManager/AppImageManager.csproj",
+  "expectedPackageFiles": [
+    "/home/surve/.nuget/packages/gircore.adw-1/0.8.1/gircore.adw-1.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.cairo-1.0/0.8.1/gircore.cairo-1.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.freetype2-2.0/0.8.1/gircore.freetype2-2.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.gdk-4.0/0.8.1/gircore.gdk-4.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.gdkpixbuf-2.0/0.8.1/gircore.gdkpixbuf-2.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.gio-2.0/0.8.1/gircore.gio-2.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.glib-2.0/0.8.1/gircore.glib-2.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.gobject-2.0/0.8.1/gircore.gobject-2.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.graphene-1.0/0.8.1/gircore.graphene-1.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.gsk-4.0/0.8.1/gircore.gsk-4.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.gtk-4.0/0.8.1/gircore.gtk-4.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.harfbuzz-0.0/0.8.1/gircore.harfbuzz-0.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.pango-1.0/0.8.1/gircore.pango-1.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/gircore.pangocairo-1.0/0.8.1/gircore.pangocairo-1.0.0.8.1.nupkg.sha512",
+    "/home/surve/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.33/microsoft.aspnetcore.app.ref.8.0.33.nupkg.sha512"
+  ],
+  "logs": []
+}
