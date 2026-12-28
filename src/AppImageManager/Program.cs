@@ -1,10 +1,11 @@
-﻿using AppImageManager.Services;
+﻿using System.IO;
+using AppImageManager.Models;
+using AppImageManager.Services;
 using Gio;
 using Gtk;
 
 var inspector = new AppImageInspector();
 var installer = new AppImageInstaller();
-
 var metadataExtractor = new AppImageMetadataExtractor();
 
 var metadata = metadataExtractor.Extract("/home/surve/Downloads/Donut_0.38.0_amd64.AppImage");
@@ -27,6 +28,7 @@ app.OnActivate += (sender, args) =>
     var application = (Adw.Application)sender;
 
     string? selectedFilePath = null;
+    AppImageMetadata? selectedMetadata = null;
 
     var window = Adw.ApplicationWindow.New(application);
     window.SetTitle("AppImage Manager");
@@ -58,14 +60,39 @@ app.OnActivate += (sender, args) =>
     var selectButton = Gtk.Button.NewWithLabel("Select AppImage");
     selectButton.SetHalign(Gtk.Align.Start);
 
-    // Application information
+    // Application preview
+    var previewBox = Gtk.Box.New(Gtk.Orientation.Horizontal, 16);
+    previewBox.SetHalign(Gtk.Align.Start);
+
+    var appIcon = Gtk.Image.New();
+    appIcon.SetPixelSize(96);
+
+    var appInfoBox = Gtk.Box.New(Gtk.Orientation.Vertical, 8);
+    appInfoBox.SetValign(Gtk.Align.Center);
+
     var selectedFileLabel = Gtk.Label.New("No AppImage selected");
     selectedFileLabel.SetHalign(Gtk.Align.Start);
-    selectedFileLabel.SetWrap(true);
+    selectedFileLabel.AddCssClass("title-2");
+
+    var genericNameLabel = Gtk.Label.New("");
+    genericNameLabel.SetHalign(Gtk.Align.Start);
+    genericNameLabel.AddCssClass("dim-label");
+
+    var appDescriptionLabel = Gtk.Label.New("");
+    appDescriptionLabel.SetHalign(Gtk.Align.Start);
+    appDescriptionLabel.SetWrap(true);
 
     var formatLabel = Gtk.Label.New("");
     formatLabel.SetHalign(Gtk.Align.Start);
     formatLabel.AddCssClass("dim-label");
+
+    appInfoBox.Append(selectedFileLabel);
+    appInfoBox.Append(genericNameLabel);
+    appInfoBox.Append(appDescriptionLabel);
+    appInfoBox.Append(formatLabel);
+
+    previewBox.Append(appIcon);
+    previewBox.Append(appInfoBox);
 
     // Install button
     var installButton = Gtk.Button.NewWithLabel("Install");
@@ -109,23 +136,56 @@ app.OnActivate += (sender, args) =>
             if (string.IsNullOrWhiteSpace(path))
                 return;
 
+            // Reset previous selection
+            selectedFilePath = null;
+            selectedMetadata = null;
+
+            installButton.SetSensitive(false);
+            appIcon.Clear();
+
             var result = inspector.Inspect(path);
 
-            selectedFilePath = result.IsValid ? path : null;
+            if (!result.IsValid)
+            {
+                selectedFileLabel.SetText(result.FileName);
+                genericNameLabel.SetText("");
+                appDescriptionLabel.SetText("");
+                formatLabel.SetText(result.Status);
 
-            selectedFileLabel.SetText(result.FileName);
-            formatLabel.SetText(result.Status);
+                statusLabel.SetText("This file is not a supported AppImage.");
 
-            installButton.SetSensitive(result.IsValid);
+                return;
+            }
 
-            statusLabel.SetText(
-                result.IsValid ? "Ready to install." : "This file is not a supported AppImage."
-            );
+            // Extract embedded application metadata
+            var metadata = metadataExtractor.Extract(path);
+
+            selectedFilePath = path;
+            selectedMetadata = metadata;
+
+            // Update preview
+            selectedFileLabel.SetText(metadata.Name);
+            genericNameLabel.SetText(metadata.GenericName);
+            appDescriptionLabel.SetText(metadata.Comment);
+            formatLabel.SetText(result.Format);
+
+            if (!string.IsNullOrWhiteSpace(metadata.IconPath))
+                appIcon.SetFromFile(metadata.IconPath);
+
+            installButton.SetSensitive(true);
+            statusLabel.SetText("Ready to install.");
         }
         catch (Exception ex)
         {
             Console.WriteLine(ex);
-            statusLabel.SetText("File selection cancelled or failed.");
+
+            selectedFilePath = null;
+            selectedMetadata = null;
+
+            installButton.SetSensitive(false);
+            appIcon.Clear();
+
+            statusLabel.SetText($"Could not inspect AppImage: {ex.Message}");
         }
     };
 
@@ -144,8 +204,6 @@ app.OnActivate += (sender, args) =>
 
         if (result.Success)
         {
-            selectedFileLabel.SetText(Path.GetFileName(result.InstalledPath));
-
             formatLabel.SetText("Installation completed successfully.");
         }
         else
@@ -160,8 +218,7 @@ app.OnActivate += (sender, args) =>
     content.Append(heading);
     content.Append(description);
     content.Append(selectButton);
-    content.Append(selectedFileLabel);
-    content.Append(formatLabel);
+    content.Append(previewBox);
     content.Append(installButton);
     content.Append(statusLabel);
 
