@@ -70,9 +70,10 @@ app.OnActivate += (sender, args) =>
     var appInfoBox = Gtk.Box.New(Gtk.Orientation.Vertical, 8);
     appInfoBox.SetValign(Gtk.Align.Center);
 
-    var selectedFileLabel = Gtk.Label.New("No AppImage selected");
-    selectedFileLabel.SetHalign(Gtk.Align.Start);
-    selectedFileLabel.AddCssClass("title-2");
+    var appNameEntry = Gtk.Entry.New();
+    appNameEntry.SetPlaceholderText("Application name");
+    appNameEntry.SetWidthChars(30);
+    appNameEntry.SetSensitive(false);
 
     var genericNameLabel = Gtk.Label.New("");
     genericNameLabel.SetHalign(Gtk.Align.Start);
@@ -86,7 +87,7 @@ app.OnActivate += (sender, args) =>
     formatLabel.SetHalign(Gtk.Align.Start);
     formatLabel.AddCssClass("dim-label");
 
-    appInfoBox.Append(selectedFileLabel);
+    appInfoBox.Append(appNameEntry);
     appInfoBox.Append(genericNameLabel);
     appInfoBox.Append(appDescriptionLabel);
     appInfoBox.Append(formatLabel);
@@ -147,7 +148,7 @@ app.OnActivate += (sender, args) =>
 
             if (!result.IsValid)
             {
-                selectedFileLabel.SetText(result.FileName);
+                appNameEntry.SetText(result.FileName);
                 genericNameLabel.SetText("");
                 appDescriptionLabel.SetText("");
                 formatLabel.SetText(result.Status);
@@ -164,7 +165,8 @@ app.OnActivate += (sender, args) =>
             selectedMetadata = metadata;
 
             // Update preview
-            selectedFileLabel.SetText(metadata.Name);
+            appNameEntry.SetText(metadata.Name);
+            appNameEntry.SetSensitive(true);
             genericNameLabel.SetText(metadata.GenericName);
             appDescriptionLabel.SetText(metadata.Comment);
             formatLabel.SetText(result.Format);
@@ -192,13 +194,21 @@ app.OnActivate += (sender, args) =>
     // Installation
     installButton.OnClicked += (_, _) =>
     {
-        if (selectedFilePath is null)
+        if (selectedFilePath is null || selectedMetadata is null)
             return;
+
+        var appName = appNameEntry.GetText().Trim();
+
+        if (string.IsNullOrWhiteSpace(appName))
+        {
+            statusLabel.SetText("Please enter an application name.");
+            return;
+        }
 
         installButton.SetSensitive(false);
         selectButton.SetSensitive(false);
 
-        var result = installer.Install(selectedFilePath);
+        var result = installer.Install(selectedFilePath, selectedMetadata, appName);
 
         statusLabel.SetText(result.Message);
 
