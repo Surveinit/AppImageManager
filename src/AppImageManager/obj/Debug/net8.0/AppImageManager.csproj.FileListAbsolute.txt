@@ -28,3 +28,4 @@
 /home/surve/Code/dotNet/repos/AppImageManager/src/AppImageManager/obj/Debug/net8.0/AppImageManager.pdb
 /home/surve/Code/dotNet/repos/AppImageManager/src/AppImageManager/obj/Debug/net8.0/AppImageManager.genruntimeconfig.cache
 /home/surve/Code/dotNet/repos/AppImageManager/src/AppImageManager/obj/Debug/net8.0/ref/AppImageManager.dll
+/home/surve/Code/dotNet/repos/AppImageManager/src/AppImageManager/obj/Debug/net8.0/AppImageManager.sourcelink.json
